@@ -1,9 +1,3 @@
-parameters:
-- name: OverrideBlockOnPossibleDataLoss
-  displayName: Add /p:BlockOnPossibleDataLoss=false argument to DACPAC deployment
-  type: boolean
-  default: false
-
 trigger:
   batch: true
   branches:
@@ -13,8 +7,6 @@ trigger:
 variables:
 - name: SolutionBaseName
   value: SFA.DAS.ProviderApprenticeshipsService
-- name: DatabaseName
-  value: SFA.DAS.ProviderAgreementStatus.Database
 - name: BuildConfiguration
   value: release
 - name: BuildPlatform
@@ -50,10 +42,6 @@ stages:
     parameters:
       BuildConfiguration: $(BuildConfiguration)
       SolutionBaseName: $(SolutionBaseName)
-  - template: azure-pipelines-templates/build/job/dacpac-template.yml@das-platform-building-blocks
-    parameters:
-      SolutionBaseName: $(SolutionBaseName).dacpac
-      SqlProjectPath: src/$(DatabaseName)/$(DatabaseName).sqlproj
 
 - stage: Deploy_AT
   dependsOn: Build
@@ -69,7 +57,6 @@ stages:
       Environment: AT
       SolutionBaseName: $(SolutionBaseName)
       ServiceConnection: SFA-DAS-DevTest-ARM
-      OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
       AppRoleAssignmentsServiceConnection: das-app-role-assignments-CDS
 
 - stage: Deploy_TEST
@@ -85,7 +72,6 @@ stages:
       Environment: TEST
       SolutionBaseName: $(SolutionBaseName)
       ServiceConnection: SFA-DAS-DevTest-ARM
-      OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
       AppRoleAssignmentsServiceConnection: das-app-role-assignments-CDS
 
 - stage: Deploy_TEST2
@@ -101,7 +87,6 @@ stages:
       Environment: TEST2
       SolutionBaseName: $(SolutionBaseName)
       ServiceConnection: SFA-DAS-DevTest-ARM
-      OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
       AppRoleAssignmentsServiceConnection: das-app-role-assignments-CDS
 
 - stage: Deploy_PP
@@ -118,7 +103,6 @@ stages:
         SolutionBaseName: $(SolutionBaseName)
         ServiceConnection: SFA-DIG-PreProd-ARM
         AppRoleAssignmentsServiceConnection: das-app-role-assignments-FCS
-        OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
 
 - stage: Deploy_PROD
   dependsOn: Build
@@ -134,7 +118,6 @@ stages:
       SolutionBaseName: $(SolutionBaseName)
       ServiceConnection: SFA-DIG-Prod-ARM
       AppRoleAssignmentsServiceConnection: das-app-role-assignments-FCS
-      OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
 
 - stage: Deploy_MO
   dependsOn: Build
@@ -150,7 +133,6 @@ stages:
       SolutionBaseName: $(SolutionBaseName)
       ServiceConnection: SFA-ASM-ModelOffice-ARM
       AppRoleAssignmentsServiceConnection: das-app-role-assignments-FCS
-      OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
 
 - stage: Deploy_DEMO
   dependsOn: Build
@@ -165,5 +147,4 @@ stages:
       Environment: DEMO
       SolutionBaseName: $(SolutionBaseName)
       ServiceConnection: SFA-DAS-DevTest-ARM
-      OverrideBlockOnPossibleDataLoss: ${{ parameters.OverrideBlockOnPossibleDataLoss  }}
       AppRoleAssignmentsServiceConnection: das-app-role-assignments-CDS
