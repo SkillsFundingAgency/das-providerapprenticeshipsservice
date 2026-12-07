@@ -23,32 +23,12 @@ jobs:
           ContinueOnVulnerablePackageScanError: true
 
       - task: DotNetCoreCLI@2
-        displayName: Publish Provider Accounts API
-        inputs:
-          command: publish
-          publishWebProjects: false
-          projects: src/SFA.DAS.PAS.Account.Api/SFA.DAS.PAS.Account.Api.csproj
-          arguments: -o $(build.artifactstagingdirectory)/publish/ProviderAccountsAPI -c ${{ parameters.BuildConfiguration }} --no-restore --no-build
-          modifyOutputPath: true
-          zipAfterPublish: true
-
-      - task: DotNetCoreCLI@2
         displayName: Publish Provider Portal
         inputs:
           command: publish
           publishWebProjects: false
           projects: src/SFA.DAS.ProviderApprenticeshipsService.Web/SFA.DAS.ProviderApprenticeshipsService.Web.csproj
           arguments: -o $(build.artifactstagingdirectory)/publish/ProviderPortal -c ${{ parameters.BuildConfiguration }} --no-restore --no-build
-          modifyOutputPath: true
-          zipAfterPublish: true
-
-      - task: DotNetCoreCLI@2
-        displayName: Publish - dotnet publish SFA.DAS.PAS.Jobs
-        inputs:
-          command: publish
-          publishWebProjects: false #set to false as this setting (which defaults to true) will parse the entire repo for web projects
-          projects: src/SFA.DAS.PAS.Jobs/SFA.DAS.PAS.Jobs.csproj
-          arguments: -o $(build.artifactstagingdirectory)/publish -c ${{ parameters.BuildConfiguration }} --no-build
           modifyOutputPath: true
           zipAfterPublish: true
 
