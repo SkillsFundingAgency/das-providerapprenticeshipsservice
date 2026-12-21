@@ -12,20 +12,17 @@
 	<ItemGroup>
 		<PackageReference Include="Azure.Core" Version="1.59.0" />
 		<PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.5.0" />
-		<PackageReference Include="CsvHelper" Version="33.1.0" />
 		<PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="3.1.2" />
 		<PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="10.0.9" />
 		<PackageReference Include="Polly" Version="8.6.6" />
 		<PackageReference Include="Scrutor" Version="7.0.0" />
 		<PackageReference Include="SFA.DAS.Account.Api.Client" Version="1.6.3195" />
 		<PackageReference Include="SFA.DAS.Configuration.AzureTableStorage" Version="17.1.165" />
-		<PackageReference Include="SFA.DAS.CosmosDb.Testing" Version="1.0.47" />
 		<PackageReference Include="SFA.DAS.DfESignIn.Auth" Version="17.1.165" />
 		<PackageReference Include="SFA.DAS.Encoding" Version="1.1.94" />
 		<PackageReference Include="SFA.DAS.Notifications.Api.Client" Version="2.2.210" />
 		<PackageReference Include="SFA.DAS.Provider.Shared.UI" Version="2.0.63" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.9" />
-		<PackageReference Include="SFA.DAS.Learners" Version="1.1.181" />
 		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.19.1" />
 		<PackageReference Include="SFA.DAS.UnitOfWork.Mvc" Version="9.0.28" />
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.9" />
