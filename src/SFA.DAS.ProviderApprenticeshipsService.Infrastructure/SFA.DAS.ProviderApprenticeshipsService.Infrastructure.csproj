@@ -28,7 +28,6 @@
     <PackageReference Include="SFA.DAS.Account.Api.Client" Version="1.6.3195" />
     <PackageReference Include="SFA.DAS.Authentication.Extensions.Legacy" Version="1.0.29" />
     <PackageReference Include="SFA.DAS.CommitmentsV2.Api.Types" Version="100.0.181" />
-    <PackageReference Include="SFA.DAS.CosmosDb.Testing" Version="1.0.47" />
 	<PackageReference Include="SFA.DAS.Http" Version="3.2.69" />
     <PackageReference Include="SFA.DAS.Notifications.Api.Client" Version="2.2.210" />
     <PackageReference Include="StackExchange.Redis" Version="2.13.17" />
